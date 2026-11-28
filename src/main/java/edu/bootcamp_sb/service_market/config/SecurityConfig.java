@@ -41,7 +41,8 @@ public class SecurityConfig {
             "/api/v1/review/by-gig-id",
           "/api/v1/review/average-rate/service-gig",
           "/api/2fa",
-          "/mail-service/**"
+          "/mail-service/**",
+          "/ws"
 
     };
 
@@ -52,9 +53,9 @@ public class SecurityConfig {
         http.csrf(AbstractHttpConfigurer::disable)
                 .cors(corsConfig -> corsConfig.configurationSource(request -> {
                     CorsConfiguration config = new CorsConfiguration();
-                    config.setAllowedOrigins(Collections.singletonList("http://localhost:3000"));
+                    config.setAllowedOrigins(Collections.singletonList("*"));
                     config.setAllowedMethods(Collections.singletonList("*"));
-                    config.setAllowCredentials(true);
+//                    config.setAllowCredentials(true);
                     config.setAllowedHeaders(Collections.singletonList("*"));
                     config.setExposedHeaders(List.of("Authorization"));
                     config.setMaxAge(3600L);

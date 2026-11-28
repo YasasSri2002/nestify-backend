@@ -14,6 +14,7 @@ import edu.bootcamp_sb.service_market.repository.*;
 import edu.bootcamp_sb.service_market.service.BookingService;
 import edu.bootcamp_sb.service_market.service.EmailService;
 import edu.bootcamp_sb.service_market.sheard.ProviderAvailabilityStatus;
+import edu.bootcamp_sb.service_market.websocket.WebSocketConnectionManager;
 import jakarta.mail.MessagingException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -51,6 +52,8 @@ public class BookingServiceImpl implements BookingService {
     private final ObjectMapper mapper;
 
     private final ProviderCalendarRepository providerCalendarRepository;
+
+    private final WebSocketConnectionManager webSocketConnectionManager;
 
 
 
@@ -159,7 +162,10 @@ public class BookingServiceImpl implements BookingService {
 
         emailService.sendBookingConfirmationMail(saved.getClient().getEmail(),emailVariables);
 
+        String notification = "Booking has been done by client: " +saved.getClient().getUsername();
 
+
+        webSocketConnectionManager.sendMessage(provider.getId().toString(),notification);
         return ResponseEntity.ok(bookingEntityToBookingResponseDto(saved));
     }
 
